@@ -1,32 +1,31 @@
 # Ryujin · Tienda online de TCG
 
-Tienda online de **Trading Card Games** (Pokémon, Magic: The Gathering, Digimon), Funko Pop y merchandising de anime,
-desarrollada como **Trabajo de Fin de Grado** con PHP, MySQL y JavaScript sin frameworks.
+Tienda online de trading card games (Pokémon, Magic: The Gathering, Digimon), Funko Pop y merchandising de anime,
+desarrollada como Trabajo de Fin de Grado con PHP, MySQL y JavaScript sin frameworks.
 
 ![Página de inicio](docs/capturas/inicio.png)
 
 ## Funcionalidades
 
 ### Tienda
-- **Catálogo** con buscador (nombre, descripción y categoría), filtro por categoría o sección (TCG, Funko Pop, Anime),
+- Catálogo con buscador (nombre, descripción y categoría), filtro por categoría o sección (TCG, Funko Pop, Anime),
   filtro "solo en stock", ordenación por precio/nombre/novedad y paginación.
-- **Ficha de producto** con disponibilidad de stock y productos relacionados.
-- **Carrito** en panel lateral con límite de 5 unidades por producto y control de stock.
-  Es **persistente**: se guarda en la base de datos y se recupera al volver a iniciar sesión.
-- **Checkout** con direcciones de envío y facturación (se pueden crear sin salir de la página)
-  y **pago simulado** con tarjeta (validación Luhn, caducidad y CVV) o PayPal.
+- Ficha de producto con disponibilidad de stock y productos relacionados.
+- Carrito en panel lateral, con un máximo de 5 unidades por producto. Se guarda en la base de datos y se recupera al iniciar sesión.
+- Checkout con direcciones de envío y facturación (se pueden crear sin salir de la página)
+  y pago simulado con tarjeta (validación Luhn, caducidad y CVV) o PayPal.
 
 ### Área de cliente
-- Edición de datos de la cuenta y **cambio de contraseña**.
-- **Historial de pedidos** con estado (pendiente, pagado, enviado, entregado, cancelado), detalle en ventana modal
-  y **cancelación** de pedidos aún no enviados, que repone el stock automáticamente.
-- Gestión de **direcciones** y **métodos de pago** guardados.
+- Edición de datos de la cuenta y cambio de contraseña.
+- Historial de pedidos con estado (pendiente, pagado, enviado, entregado, cancelado), detalle en ventana modal
+  y cancelación de pedidos aún no enviados, que repone el stock automáticamente.
+- Gestión de direcciones y métodos de pago guardados.
 
 ### Panel de administración
 - Indicadores: ventas, nº de pedidos, pedidos pendientes de envío y productos con stock bajo.
-- CRUD de **productos** con subida de imágenes.
-- **Gestión de pedidos**: cambio de estado y filtro por estado.
-- **Gestión de usuarios**: cambio de rol y eliminación.
+- CRUD de productos con subida de imágenes.
+- Gestión de pedidos: cambio de estado y filtro por estado.
+- Gestión de usuarios: cambio de rol y eliminación.
 
 | Catálogo | Checkout |
 |---|---|
@@ -40,22 +39,22 @@ desarrollada como **Trabajo de Fin de Grado** con PHP, MySQL y JavaScript sin fr
 
 ## Seguridad
 
-- Contraseñas cifradas con **bcrypt** y regeneración del identificador de sesión al iniciar sesión.
-- **Consultas preparadas** (PDO) en todos los accesos a la base de datos.
-- **Tokens CSRF** en todos los formularios que modifican datos.
-- Escapado de toda la salida HTML (también en el JavaScript que pinta datos del servidor) para evitar **XSS**.
+- Contraseñas cifradas con bcrypt y regeneración del identificador de sesión al iniciar sesión.
+- Consultas preparadas (PDO) en todos los accesos a la base de datos.
+- Tokens CSRF en todos los formularios que modifican datos.
+- Salida HTML escapada contra XSS, también en el JavaScript que pinta datos del servidor.
 - Comprobación de propiedad: un usuario solo puede ver o modificar sus pedidos, direcciones y métodos de pago.
-- Los **precios y el stock se leen siempre de la base de datos** al crear el pedido, dentro de una transacción
+- Los precios y el stock se leen siempre de la base de datos al crear el pedido, dentro de una transacción
   con bloqueo de filas (`SELECT ... FOR UPDATE`) para evitar vender el mismo stock dos veces.
-- Subida de imágenes validando el tipo real del archivo (no la extensión) y con nombre aleatorio.
-- De las tarjetas **solo se guardan la marca, los 4 últimos dígitos y la caducidad**; nunca el número completo ni el CVV.
+- Las imágenes subidas se validan por su tipo real, no por la extensión, y se guardan con nombre aleatorio.
+- De las tarjetas solo se guardan la marca, los 4 últimos dígitos y la caducidad; nunca el número completo ni el CVV.
 
 ## Tecnologías
 
-- **Backend:** PHP 8 (PDO)
-- **Base de datos:** MySQL / MariaDB
-- **Frontend:** HTML5, CSS3 (diseño responsive, sin frameworks) y JavaScript (ES6)
-- **Iconos:** Font Awesome
+- Backend: PHP 8 (PDO)
+- Base de datos: MySQL / MariaDB
+- Frontend: HTML5, CSS3 (diseño responsive, sin frameworks) y JavaScript (ES6)
+- Iconos: Font Awesome
 
 ## Instalación (XAMPP)
 
@@ -68,8 +67,8 @@ desarrollada como **Trabajo de Fin de Grado** con PHP, MySQL y JavaScript sin fr
    El administrador se crea automáticamente la primera vez que se abre la web.
 4. Abre `http://localhost/tfg/` en el navegador.
 
-> **¿Ya tenías la base de datos de la versión entregada del TFG?** No hace falta hacer nada: al abrir la web se
-> aplica automáticamente `database/migracion_portfolio.sql`, que añade las tablas y columnas nuevas sin perder datos.
+> Si ya tienes la base de datos de la versión entregada del TFG, al abrir la web se aplica
+> `database/migracion_portfolio.sql`, que añade las tablas y columnas nuevas sin borrar datos.
 
 ### Datos de prueba
 
